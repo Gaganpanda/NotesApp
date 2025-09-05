@@ -8,7 +8,7 @@ const ShareButton = ({ shareUrl, className, style }) => {
       setMessage("No share URL found!");
       return;
     }
-    const fullUrl = `http://localhost:3000/share/${shareUrl}`;
+    const fullUrl = `https://your-project-name.up.railway.app/share/${shareUrl}`;
     navigator.clipboard.writeText(fullUrl);
     setMessage("Share link copied to clipboard!");
     setTimeout(() => setMessage(""), 3000);
@@ -16,14 +16,12 @@ const ShareButton = ({ shareUrl, className, style }) => {
 
   return (
     <div>
-      <button
-        className={className}
-        style={style}
-        onClick={copyToClipboard}
-      >
+      <button className={className} style={style} onClick={copyToClipboard}>
         Share
       </button>
-      {message && <p style={{ color: "green", fontSize: "small" }}>{message}</p>}
+      {message && (
+        <p style={{ color: "green", fontSize: "small" }}>{message}</p>
+      )}
     </div>
   );
 };
